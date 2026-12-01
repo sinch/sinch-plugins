@@ -160,17 +160,17 @@ Those actions require the credentialed Sinch Build MCP, which this plugin does n
 
 ## Links
 
-- [Sinch Developer Hub](https://developers.sinch.com/?utm_source=Codex&utm_medium=sinch_codex_plugin)
-- [Sinch Conversation API](https://developers.sinch.com/docs/conversation/?utm_source=Codex&utm_medium=sinch_codex_plugin)
-- [Sinch Dashboard](https://dashboard.sinch.com/?utm_source=Codex&utm_medium=sinch_codex_plugin)
-- [Sinch Help Centre](https://sinch.com/help-center/?utm_source=Codex&utm_medium=sinch_codex_plugin)
+- [Sinch Developer Hub](https://developers.sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin)
+- [Sinch Conversation API](https://developers.sinch.com/docs/conversation/?utm_source=codex&utm_medium=sinch-codex-plugin)
+- [Sinch Dashboard](https://dashboard.sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin)
+- [Sinch Help Centre](https://sinch.com/help-center/?utm_source=codex&utm_medium=sinch-codex-plugin)
 - [OpenAI Codex plugins](https://developers.openai.com/codex/plugins/build)
 
 ## Use of Sinch Services
 
 **Use of Sinch Services**
 
-*This repository provides developers with a way to interact with Sinch APIs and services from supported developer tools or environments. Use of Sinch services requires a valid Sinch account and is subject to the applicable Sinch Terms of Service available at:* [https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=Codex&utm_medium=sinch_codex_plugin](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=Codex&utm_medium=sinch_codex_plugin)
+*This repository provides developers with a way to interact with Sinch APIs and services from supported developer tools or environments. Use of Sinch services requires a valid Sinch account and is subject to the applicable Sinch Terms of Service available at:* [https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=codex&utm_medium=sinch-codex-plugin)
 
 *This repository may be used in conjunction with third-party developer tools, IDEs, platforms, or environments that are not operated or controlled by Sinch. Such third-party tools or platforms are subject to their own terms and policies.*
 
@@ -180,6 +180,6 @@ Those actions require the credentialed Sinch Build MCP, which this plugin does n
 
 Apache-2.0
 
-Copyright Sinch AB, [https://sinch.com/?utm_source=Codex&utm_medium=sinch_codex_plugin](https://sinch.com/?utm_source=Codex&utm_medium=sinch_codex_plugin)
+Copyright Sinch AB, [https://sinch.com](https://sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin)
 
 Licensed under the Apache License, Version 2.0. See the LICENSE file in the repository root.
