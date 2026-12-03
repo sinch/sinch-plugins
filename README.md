@@ -27,7 +27,7 @@ A Claude Code plugin that integrates the Sinch Conversation API, allowing you to
 ### Prerequisites
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) installed.
-- A [Sinch Customer Dashboard](https://dashboard.sinch.com/) account.
+- A [Sinch Customer Dashboard](https://dashboard.sinch.com/?utm_source=github&utm_medium=sinch-plugins-repo) account.
 - A Conversation API app with credentials (Project ID, Key ID, Key Secret, App ID, App Region).
 
 ### Installation
@@ -55,8 +55,8 @@ You need to configure the following variables:
 
 ### Get Your Sinch Credentials
 
-Get access and create your access key: You will need a Sinch Build account ([see here for instructions on setting up an account](https://community.sinch.com/t5/Build-Dashboard/How-to-sign-up-for-your-free-Sinch-account/ta-p/8058)). Once you have created an account and logged in, select [Conversation API](https://dashboard.sinch.com/convapi/overview) from the left menu. Review the terms and conditions, select the I agree to the terms and conditions check box, and click GET ACCESS to proceed.
-Then, create your access key. Access keys are used to authenticate calls when using Conversation API. Access keys are generated in the [Sinch Build Dashboard](https://dashboard.sinch.com/settings/access-keys). If you need assistance, you can [review our Community article on access key creation](https://community.sinch.com/t5/Conversation-API/How-to-get-your-access-key-for-Conversation-API/ta-p/8120).
+Get access and create your access key: You will need a Sinch Build account ([see here for instructions on setting up an account](https://community.sinch.com/t5/Build-Dashboard/How-to-sign-up-for-your-free-Sinch-account/ta-p/8058?utm_source=github&utm_medium=sinch-plugins-repo)). Once you have created an account and logged in, select [Conversation API](https://dashboard.sinch.com/convapi/overview?utm_source=github&utm_medium=sinch-plugins-repo) from the left menu. Review the terms and conditions, select the I agree to the terms and conditions check box, and click GET ACCESS to proceed.
+Then, create your access key. Access keys are used to authenticate calls when using Conversation API. Access keys are generated in the [Sinch Build Dashboard](https://dashboard.sinch.com/settings/access-keys?utm_source=github&utm_medium=sinch-plugins-repo). If you need assistance, you can [review our Community article on access key creation](https://community.sinch.com/t5/Conversation-API/How-to-get-your-access-key-for-Conversation-API/ta-p/8120?utm_source=github&utm_medium=sinch-plugins-repo).
 
 ### Setup Methods
 
@@ -169,7 +169,7 @@ A Cursor IDE plugin that integrates the Sinch Conversation API, allowing you to 
 ### Prerequisites
 
 - [Cursor IDE](https://cursor.sh/) installed.
-- A [Sinch Customer Dashboard](https://dashboard.sinch.com/) account.
+- A [Sinch Customer Dashboard](https://dashboard.sinch.com/?utm_source=github&utm_medium=sinch-plugins-repo) account.
 - A Conversation API app with credentials (Project ID, Key ID, Key Secret, App ID, App Region).
 
 ### Installation
@@ -337,7 +337,7 @@ An Antigravity CLI plugin that integrates the Sinch Conversation API and related
 ### Prerequisites
 
 - [Antigravity CLI](https://antigravity.google/docs/cli/install) (`agy`) installed and authenticated with Google.
-- A [Sinch Customer Dashboard](https://dashboard.sinch.com/) account.
+- A [Sinch Customer Dashboard](https://dashboard.sinch.com/?utm_source=github&utm_medium=sinch-plugins-repo) account.
 - Conversation API credentials (Project ID, Key ID, Key Secret, App ID, Region).
 
 ### Installation
@@ -432,7 +432,7 @@ For full details, see [plugins/sinch-codex-plugin/README.md](plugins/sinch-codex
 
 Apache-2.0
 
-Copyright Sinch AB, https://sinch.com
+Copyright Sinch AB, [https://sinch.com](https://sinch.com/?utm_source=github&utm_medium=sinch-plugins-repo)
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -448,7 +448,7 @@ limitations under the License.
 
 ## Further Reading
 
-Developer Documentation: [https://developers.sinch.com/docs/conversation/](https://developers.sinch.com/docs/conversation/)
+Developer Documentation: [https://developers.sinch.com/docs/conversation/](https://developers.sinch.com/docs/conversation/?utm_source=github&utm_medium=sinch-plugins-repo)
 
 ---
 
@@ -456,7 +456,7 @@ Developer Documentation: [https://developers.sinch.com/docs/conversation/](https
 
 We love hearing feedback, and we are here to help if you run into any issues.
 
-- For any Sinch Conversation API related issues, or support you require, head over to the [Sinch Help Centre](https://sinch.com/help-center/)
+- For any Sinch Conversation API related issues, or support you require, head over to the [Sinch Help Centre](https://sinch.com/help-center/?utm_source=github&utm_medium=sinch-plugins-repo)
 
 We will continue to enhance this product with new features in future.
 
@@ -466,7 +466,7 @@ From all of us at Sinch, happy coding!
 
 **Use of Sinch Services**
 
-*This repository provides developers with a way to interact with Sinch APIs and services from supported developer tools or environments. Use of Sinch services requires a valid Sinch account and is subject to the applicable Sinch Terms of Service available at:* [https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=GitHub&utm_medium=sinch_plugins_repo)
+*This repository provides developers with a way to interact with Sinch APIs and services from supported developer tools or environments. Use of Sinch services requires a valid Sinch account and is subject to the applicable Sinch Terms of Service available at:* [https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=github&utm_medium=sinch-plugins-repo)
 
 *This repository may be used in conjunction with third-party developer tools, IDEs, platforms, or environments that are not operated or controlled by Sinch. Such third-party tools or platforms are subject to their own terms and policies.*
 

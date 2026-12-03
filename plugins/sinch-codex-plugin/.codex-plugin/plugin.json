@@ -31,7 +31,7 @@
     "capabilities": [
       "Read"
     ],
-    "websiteURL": "https://developers.sinch.com/?utm_source=Codex&utm_medium=sinch_codex_plugin",
-    "termsOfServiceURL": "https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/"
+    "websiteURL": "https://developers.sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin",
+    "termsOfServiceURL": "https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=codex&utm_medium=sinch-codex-plugin"
   }
 }

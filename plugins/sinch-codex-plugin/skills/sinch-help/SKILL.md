@@ -56,4 +56,4 @@ Display the following structure directly:
    - sinch-sdks - SDK installation and client initialization for Node.js, Python, Java, and .NET
    - sinch-authentication - OAuth2, Basic auth, application signing, and API keys
 
-**Note**: This plugin is read-only. It provides documentation search and product guides, and does not call Sinch APIs on your behalf. Create a Sinch account at https://dashboard.sinch.com/?utm_source=Codex&utm_medium=sinch_codex_plugin to start building.
+**Note**: This plugin is read-only. It provides documentation search and product guides, and does not call Sinch APIs on your behalf. Create a Sinch account at https://dashboard.sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin to start building.
