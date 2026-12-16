@@ -6,7 +6,7 @@
 
 Runnable Node.js examples under `scripts/`. All read credentials from the environment variables documented in [SKILL.md](../SKILL.md#agent-credentials-handling).
 
-Run a script with:
+Run any script with:
 
 ```bash
 node skills/sinch-conversation-api/scripts/<path>.cjs [args]

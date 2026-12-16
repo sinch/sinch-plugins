@@ -4,15 +4,49 @@
       "command": "npx",
       "args": [
         "-y",
-        "@sinch/mcp@0.0.1-alpha.6"
+        "@sinch/mcp"
       ],
       "env": {
-        "PROJECT_ID": "${PROJECT_ID}",
-        "KEY_ID": "${KEY_ID}",
-        "KEY_SECRET": "${KEY_SECRET}",
-        "CONVERSATION_REGION": "${CONVERSATION_REGION}",
-        "CONVERSATION_APP_ID": "${CONVERSATION_APP_ID}"
-      }
+        "PROJECT_ID": "${SINCH_PROJECT_ID}",
+        "KEY_ID": "${SINCH_KEY_ID}",
+        "KEY_SECRET": "${SINCH_KEY_SECRET}",
+        "CONVERSATION_APP_ID": "${SINCH_APP_ID}",
+        "CONVERSATION_REGION": "${SINCH_REGION}"
+      },
+      "variables": [
+        {
+          "name": "SINCH_PROJECT_ID",
+          "title": "Sinch Project ID",
+          "description": "Your Sinch Project ID from the top toolbar of the Sinch Customer Dashboard.",
+          "link": "https://dashboard.sinch.com/dashboard?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin"
+        },
+        {
+          "name": "SINCH_KEY_ID",
+          "title": "Sinch Access Key ID",
+          "description": "Your Sinch Access Key ID from Settings > Access Keys.",
+          "link": "https://dashboard.sinch.com/settings/access-keys?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin"
+        },
+        {
+          "name": "SINCH_KEY_SECRET",
+          "title": "Sinch Access Key Secret",
+          "description": "The secret associated with your Sinch Access Key ID.",
+          "link": "https://dashboard.sinch.com/settings/access-keys?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin"
+        },
+        {
+          "name": "SINCH_APP_ID",
+          "title": "Sinch Conversation App ID",
+          "description": "Your Conversation API App ID (not your Project ID). Needed to send messages and manage webhooks; leave empty if you have no Conversation app yet.",
+          "link": "https://dashboard.sinch.com/convapi/apps?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin",
+          "default": ""
+        },
+        {
+          "name": "SINCH_REGION",
+          "title": "Sinch Conversation Region",
+          "description": "Region of your Conversation API app, in lowercase - us, eu or br. Leave empty for us.",
+          "link": "https://dashboard.sinch.com/convapi/apps?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin",
+          "default": ""
+        }
+      ]
     },
     "sinch-docs": {
       "serverUrl": "https://developers.sinch.com/mcp"

@@ -1,0 +1,36 @@
+{
+  "name": "sinch",
+  "owner": {
+    "name": "Sinch",
+    "email": "partnerships.ecosystems@sinch.com"
+  },
+  "metadata": {
+    "description": "Marketplace for Sinch plugins"
+  },
+  "plugins": [
+    {
+      "name": "sinch-claude-plugin",
+      "source": "./",
+      "description": "Claude Code plugin for Sinch: Conversation API (SMS, MMS, RCS, WhatsApp), Voice, Verification, Numbers, 10DLC, SIP trunking, Fax, and Mailgun email",
+      "version": "1.0.0",
+      "author": {
+        "name": "Sinch",
+        "email": "partnerships.ecosystems@sinch.com",
+        "url": "https://github.com/sinch"
+      },
+      "homepage": "https://sinch.com/",
+      "license": "Apache-2.0",
+      "keywords": [
+        "sinch",
+        "messaging",
+        "sms",
+        "rcs",
+        "whatsapp",
+        "voice",
+        "verification",
+        "email",
+        "mcp"
+      ]
+    }
+  ]
+}

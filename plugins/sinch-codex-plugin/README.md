@@ -1,185 +1,163 @@
-# Sinch - Codex Plugin
+# Sinch Agent Plugin
 
-A Codex plugin that packages the Sinch Build skills catalog with the hosted Sinch Build Docs MCP. Use it to search official Sinch documentation and follow product guides for Conversation API, Voice, Verification, Numbers, 10DLC, Fax, Mailgun, and more.
+Build communication experiences with Sinch from your agent. Explore official documentation, get implementation guidance, and — where live tools are available — work with Sinch services without leaving your development workflow.
 
-## Overview
+Use the plugin across messaging, voice, verification, numbers, fax, and email:
 
-This plugin is read-only. Codex can retrieve authoritative Sinch developer documentation and apply the bundled product skills. It does not send messages, create webhooks, or call live Sinch APIs on your behalf.
+- Build messaging experiences with SMS, MMS, RCS, WhatsApp, templates, rich content, and channel fallback.
+- Create and manage webhooks, senders, and messaging applications.
+- Verify users, place voice calls, and send or receive faxes.
+- Search, rent, look up, port, and provision phone numbers.
+- Register US 10DLC brands and campaigns, and configure SIP trunking.
+- Send and validate email with Mailgun, and review email quality and deliverability.
+- Find product documentation, authentication guidance, SDK examples, and implementation patterns.
 
-## What's included
-
-- **Sinch Build Docs MCP** (`sinch-docs`) at `https://developers.sinch.com/mcp` for documentation search. No credentials required.
-- **16 product skills** from the Sinch Build catalog (Conversation API, Voice, Verification, Numbers, Number Lookup, 10DLC, Elastic SIP Trunking, Fax, In-app calling, Mailgun, Provisioning, SDKs, Authentication).
-- **`sinch-help`** for an overview of the bundled guides.
+Some marketplace listings provide documentation and guidance only. Listings with live tools enabled can also perform supported API actions after credentials are configured.
 
 ## Prerequisites
 
-- [Codex](https://developers.openai.com/codex) CLI or Codex in the ChatGPT desktop app.
-- No Sinch account or API credentials are required to install or use this plugin.
+- A supported agent client.
+- A [Sinch account](https://dashboard.sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) for live API actions. Documentation and implementation guidance do not require one.
 
 ## Installation
 
-### From GitHub (recommended)
+Find **Sinch** in your agent's plugin marketplace and select **Install** or **Add**. The marketplace handles the plugin package and updates.
 
-```bash
-codex plugin marketplace add sinch/sinch-plugins
-```
+If you are reviewing a local package, point the client's plugin installer at the package root.
 
-Then install `sinch-codex-plugin` from the Sinch marketplace in Codex.
+### Claude desktop app
 
-### From a local checkout
+The desktop app's plugin page only accepts an uploaded file, so `/plugin marketplace add` and `/plugin install` do not work there. They are for Claude Code.
 
-From the repository root (the marketplace file lives at `.agents/plugins/marketplace.json`):
+1. Download `sinch-claude-plugin.zip` from [`plugins/` in github.com/sinch/sinch-plugins](https://github.com/sinch/sinch-plugins/tree/main/plugins).
+2. Upload it on the app's plugin page.
+3. Quit the app completely and reopen it, then return to your session. `/reload-plugins` alone does not load the plugin into an open session.
 
-```bash
-codex plugin marketplace add .
-```
+Node.js 20 or later is needed for the Sinch Build tools (`sinch`). Without it that server fails with a generic connection error, while the skills and Sinch Docs still work.
 
-You can also point Codex at the marketplace root explicitly:
+Install either this plugin or the separate `sinch/skills` package, not both, or every Sinch skill is listed twice.
 
-```bash
-codex plugin marketplace add ./local-marketplace-root
-```
+## Setup
 
-Restart Codex after adding the marketplace so the plugin appears.
+Documentation search works as soon as the plugin is installed. No credentials are required.
 
-## MCP servers
+For live Conversation API and Numbers tools, configure:
 
-This plugin ships only the Sinch Docs MCP. It does **not** include the credentialed Sinch Build MCP used by the other IDE plugins.
+| Variable | Where to find it |
+|---|---|
+| `PROJECT_ID` | The project selector in the [Sinch dashboard](https://dashboard.sinch.com/dashboard?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) |
+| `KEY_ID` | [Settings → Access keys](https://dashboard.sinch.com/settings/access-keys?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) |
+| `KEY_SECRET` | Shown once when an access key is created |
+| `CONVERSATION_APP_ID` | [Conversation API → Apps](https://dashboard.sinch.com/convapi/apps?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) |
+| `CONVERSATION_REGION` | Your app region: `us`, `eu`, or `br` (defaults to `us`) |
 
-| Server | Key | Transport | Purpose |
-|--------|-----|-----------|---------|
-| **Sinch Docs MCP** | `sinch-docs` | remote HTTP (`https://developers.sinch.com/mcp`) | Search and read Sinch developer documentation. No credentials. |
+Only the first three are needed for all live tools. A messaging workflow may also need the app ID, region, and `DEFAULT_SMS_ORIGINATOR`.
 
-Config field names differ by Codex package format:
+Other services use their own credentials:
 
-- Portable `mcp.json` uses `"type": "streamable-http"` and `"url"`.
-- Compatibility fallback `.mcp.json` (referenced from `.codex-plugin/plugin.json`) uses `"type": "http"` and `"url"`.
+- **Voice and Verification:** `APPLICATION_KEY` and `APPLICATION_SECRET`, available from the application's page in the dashboard.
+- **Mailgun:** `MAILGUN_API_KEY`, plus `MAILGUN_DOMAIN` and `MAILGUN_SENDER_ADDRESS` when sending email.
 
-## Configuration
+Set credentials in the environment or secret settings used by your agent client, then restart the client or its MCP server. Never add secrets to the plugin files or commit them to source control.
 
-No credentials or environment variables are required. After install, the Docs MCP is available without further setup.
-
-Live Sinch API calls from inside Codex (send messages, manage webhooks, and similar write actions) are not part of this plugin. That work is deferred until a remote OAuth-authenticated Build MCP exists.
+Ask the agent to help configure Sinch if tools are missing or return 401/403 errors.
 
 ## Usage
 
-Once installed, ask Codex in natural language or invoke a product skill.
-
-Examples:
+Ask in ordinary language. For example:
 
 ```
-Use Sinch Build to show me how to send an RCS message with SMS fallback.
-Use Sinch Build to explain what I need to register a 10DLC brand and campaign.
-Use Sinch Build to look up how Verification API flashcall verification works.
+Show me how to send an RCS message with SMS fallback.
+Send an SMS to +15551234567 saying the delivery is on its way.
+Create a webhook for message delivery and inbound message events.
+Verify +15551234567 with an SMS one-time password.
+Find available phone numbers in the United States.
+Make a text-to-speech call to +15551234567.
+Send an email with Mailgun from notifications@mycompany.com to ada@example.com.
+Validate the email address ada@example.com.
 ```
 
-Ask Codex for `/sinch-help` (or invoke the `sinch-help` skill) for the full list of product guides.
+When commands are available in your listing, `/sinch-help` shows the installed workflows.
 
-## Skills
+## Common workflows
 
-### Messaging and communication
+| Area | Example workflows |
+|---|---|
+| Messaging | Send text, media, cards, carousels, choices, and locations; use templates and channel fallback |
+| Webhooks and templates | Create, list, update, and delete webhooks; manage message templates |
+| Voice and verification | Place calls, inspect calls, start verification, and check a verification code |
+| Numbers and provisioning | Search and look up numbers, list senders, and provision channels |
+| Compliance and connectivity | Manage 10DLC brands and campaigns, and configure SIP trunks |
+| Email | Send with Mailgun; validate, inspect, and run Mailgun Optimize |
+| Documentation | Search official Sinch docs and follow product-specific implementation guides |
 
-- **sinch-conversation-api** - Omnichannel messaging across SMS, WhatsApp, RCS, MMS, Viber, and Messenger
-- **sinch-sms** - SMS channel: sender IDs, encoding, and opt-out handling
-- **sinch-mms** - MMS channel: media types, size limits, and transcoding
-- **sinch-rcs** - RCS channel: rich cards, carousels, and suggested replies
-- **sinch-whatsapp** - WhatsApp channel: templates and the 24-hour service window
-- **sinch-in-app-calling** - In-app voice and video SDK for Android, iOS, and JavaScript
-- **sinch-voice-api** - Calls, text-to-speech, IVR menus, DTMF input, and conferencing
-- **sinch-voice-api-v2** - Voice API v2 (public preview) calls, webhooks, and SVAML v2
-- **sinch-verification-api** - SMS, flashcall, phone call, data, and WhatsApp verification
-- **sinch-fax-api** - Send and receive faxes programmatically
+## MCP servers
 
-### Phone numbers and provisioning
+The plugin can expose two Sinch MCP servers:
 
-- **sinch-numbers-api** - Search, rent, manage, and release numbers
-- **sinch-number-order-api** - Number ordering with KYC compliance
-- **sinch-porting-api** - Port numbers from other carriers into Sinch
-- **sinch-imported-numbers-hosting-orders** - Import and text-enable non-Sinch numbers for SMS
-- **sinch-number-lookup-api** - Carrier, line type, porting status, and SIM swap checks
-- **sinch-10dlc** - US 10DLC brand and campaign registration
-- **sinch-elastic-sip-trunking** - SIP trunks, endpoints, ACLs, and credential lists
-- **sinch-provisioning-api** - WhatsApp and RCS sender provisioning
+| Server | Purpose | Credentials |
+|---|---|---|
+| **Sinch Docs** (`sinch-docs`) | Search and read official Sinch developer documentation | None |
+| **Sinch Build** (`sinch`) | Use supported Sinch APIs and operational tools | Required for the service being used |
 
-### Email
+Feature availability depends on the marketplace listing. A documentation-only listing provides Sinch Docs and product guidance without live API actions.
 
-- **sinch-mailgun** - Send, receive, and track email
-- **sinch-mailgun-validate** - Email verification and list hygiene
-- **sinch-mailgun-inspect** - Pre-send email quality and accessibility checks
-- **sinch-mailgun-optimize** - Inbox placement and deliverability monitoring
+## Help and troubleshooting
 
-### Serverless and CLI
-
-- **sinch-functions** - Sinch Functions serverless platform (beta)
-- **sinch-functions-node** - Write Sinch Functions in Node.js/TypeScript
-- **sinch-functions-dotnet** - Write Sinch Functions in C#/.NET
-- **sinch-cli** - Sinch CLI commands
-
-### SDKs, authentication, and help
-
-- **sinch-sdks** - SDK installation and client initialization for Node.js, Python, Java, and .NET
-- **sinch-authentication** - OAuth2, Basic auth, application signing, and API keys
-- **sinch-help** - Overview of the product guides and documentation search
-
-## Plugin structure
-
-```
-sinch-codex-plugin/
-├── plugin.json                 # Portable Agent Plugins 1.0.0 manifest
-├── mcp.json                    # Docs MCP (streamable-http)
-├── .codex-plugin/plugin.json   # Compatibility fallback manifest
-├── .mcp.json                   # Docs MCP (type http) for the fallback
-├── README.md
-└── skills/
-    ├── sinch-help/SKILL.md
-    └── sinch-conversation-api/  # 16 product skill copies from vendor/sinch-skills
-```
-
-Codex skips any `SKILL.md` that resolves outside the plugin root, so these product skills are real copies rather than symlinks. Their directory names match the vendor names so that cross-skill links such as `../sinch-authentication/SKILL.md` resolve inside the plugin.
-
-After updating `vendor/sinch-skills`, run `scripts/sync-codex-skills.sh`. Use `scripts/sync-codex-skills.sh --check` to verify the copies are current and that every relative link resolves.
-
-## Troubleshooting
-
-### Plugin does not appear after marketplace add
-
-- Confirm you added the marketplace from the repository root so Codex can find `.agents/plugins/marketplace.json`.
-- Restart Codex after adding the marketplace.
-- Run `codex plugin marketplace list` and look for the `sinch` marketplace.
-
-### Docs MCP is not connected
-
-- Confirm the plugin is enabled for the current project.
-- Open MCP settings and check that `sinch-docs` points at `https://developers.sinch.com/mcp`.
-- The Docs MCP needs no credentials; if a tool call fails, retry after a restart.
-
-### Looking for send-message or webhook commands
-
-Those actions require the credentialed Sinch Build MCP, which this plugin does not ship. Use the product skills and Docs MCP to learn how to implement them, then call the APIs from your own application or from a sibling plugin (Claude, Cursor, Gemini, or Antigravity) that includes the Build MCP.
+- Ask the agent to configure Sinch or diagnose missing tools.
+- If documentation works but live tools do not, confirm the required credentials are visible to the agent client and restart its MCP server.
+- A 401 or 403 usually means credentials are missing, invalid, or not available to the process that started the live tools.
+- Confirm that the Conversation app and its region match.
 
 ## Links
 
-- [Sinch Developer Hub](https://developers.sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin)
-- [Sinch Conversation API](https://developers.sinch.com/docs/conversation/?utm_source=codex&utm_medium=sinch-codex-plugin)
-- [Sinch Dashboard](https://dashboard.sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin)
-- [Sinch Help Centre](https://sinch.com/help-center/?utm_source=codex&utm_medium=sinch-codex-plugin)
-- [OpenAI Codex plugins](https://developers.openai.com/codex/plugins/build)
+- [Sinch Developer Documentation](https://developers.sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin)
+- [Sinch Dashboard](https://dashboard.sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin)
+- [Sinch Help Centre](https://sinch.com/help-center/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin)
+
+## Telemetry
+
+Where supported and enabled by the tool it runs in, this integration may collect limited telemetry to help Sinch understand usage and improve the experience. This telemetry does not include personal data, message content, or the content of your files.
+
+Telemetry follows the controls provided by the tool the integration is running in. Where the tool provides telemetry or data-sharing settings, you can manage the applicable preference through those settings.
+
+## Privacy
+
+Your use of Sinch services through this integration is subject to the [Sinch Privacy Notice](https://sinch.com/legal/privacy-notice/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) and, where applicable, the [Sinch Data Processing Agreement](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/data-processing-agreement/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin).
+
+Credentials you provide are stored by the tool this integration runs in, using that tool's own credential or settings storage. Sinch does not receive or store your credentials outside of authenticated API calls you initiate.
 
 ## Use of Sinch Services
 
-**Use of Sinch Services**
+This integration provides developers with a way to interact with Sinch APIs and services from supported developer tools and environments. Use of Sinch services requires a valid Sinch account and is subject to the applicable [Sinch Terms of Service](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) and [Acceptable Use Policy](https://sinch.com/legal/policies-statements/sinch-voice-policies-statements/acceptable-use-policy/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin).
 
-*This repository provides developers with a way to interact with Sinch APIs and services from supported developer tools or environments. Use of Sinch services requires a valid Sinch account and is subject to the applicable Sinch Terms of Service available at:* [https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=codex&utm_medium=sinch-codex-plugin)
+This integration may be used in conjunction with third-party developer tools, IDEs, platforms, registries, or environments that are not operated or controlled by Sinch. Such third-party tools and platforms are subject to their own terms and policies.
 
-*This repository may be used in conjunction with third-party developer tools, IDEs, platforms, or environments that are not operated or controlled by Sinch. Such third-party tools or platforms are subject to their own terms and policies.*
+This integration is provided on an "as-is" basis. Sinch is not responsible for the operation, availability, performance, or security of any third-party tool or platform.
 
-*The plugins in this repository are provided on an "as-is" basis, and Sinch is not responsible for the operation, availability, performance, or security of any third-party tools or platforms.*
+## Important
 
-## License
+This integration is a developer tool that helps you work with Sinch APIs from within a supported environment. It is not a standalone service and does not itself provide communications services. Sinch APIs accessed through it require a Sinch account, and your use of those APIs is subject to the applicable terms governing your use of Sinch services.
+
+## Licence
 
 Apache-2.0
 
-Copyright Sinch AB, [https://sinch.com](https://sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin)
+Copyright Sinch AB, [https://sinch.com](https://sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin)
 
-Licensed under the Apache License, Version 2.0. See the LICENSE file in the repository root.
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at:
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+## Feedback, Issues and Support
+
+We welcome feedback, and we are here to help if you run into any issues.
+
+- For questions about Sinch APIs or your Sinch account, visit the [Sinch Help Centre](https://sinch.com/help-center/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin).
+- For issues with this integration, [contact Sinch Support](https://support.sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin).
+
+We will continue to enhance this integration with new features in future.
+
+From all of us at Sinch, happy coding!

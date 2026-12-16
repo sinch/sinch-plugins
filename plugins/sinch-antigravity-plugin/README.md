@@ -1,162 +1,121 @@
-# Sinch - Antigravity CLI Plugin
+# Sinch for Antigravity
 
-An [Antigravity CLI](https://antigravity.google/docs/cli/plugins) plugin that integrates Sinch APIs: Conversation API (SMS, RCS, WhatsApp), Voice, Verification, Fax, Numbers, 10DLC, Email (Mailgun, Mailjet), and more. Use natural language or slash commands to send messages, make calls, verify numbers, send faxes, and manage configuration.
+Build communication experiences with Sinch from [Antigravity](https://antigravity.google/docs/cli/plugins). The plugin adds Sinch product skills and two MCP servers: one searches the official Sinch documentation, the other calls Sinch APIs once you add credentials.
 
-This is the Antigravity successor to the Gemini CLI extension (`sinch-gemini-extension`). Both ship side by side; existing Gemini users can migrate with `agy plugin import gemini`.
+Use it across messaging, voice, verification, numbers, fax, and email:
+
+- Build messaging experiences with SMS, MMS, RCS, WhatsApp, templates, rich content, and channel fallback.
+- Create and manage webhooks, senders, and messaging applications.
+- Verify users, place voice calls, and send or receive faxes.
+- Search, rent, look up, port, and provision phone numbers.
+- Register US 10DLC brands and campaigns, and configure SIP trunking.
+- Send and validate email with Mailgun.
 
 ## Prerequisites
 
-- [Antigravity CLI](https://antigravity.google/docs/cli/install) (`agy`) installed and authenticated
-- A [Sinch Customer Dashboard](https://dashboard.sinch.com/) account
-- A Conversation API app with credentials (Project ID, Key ID, Key Secret, App ID, Region)
+- [Antigravity CLI](https://antigravity.google/docs/cli/install) (`agy`), signed in.
+- Node.js 20 or later on `PATH`, for the `@sinch/mcp` server started with `npx`.
+- A [Sinch account](https://dashboard.sinch.com/?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin) for live API actions. Documentation search does not need one.
 
 ## Installation
 
-### From local path (recommended while developing)
-
-```bash
-agy plugin install ./plugins/sinch-antigravity-plugin
-```
-
-### From this monorepo
+Find **Sinch** in the Antigravity plugin marketplace and install it, or install from GitHub:
 
 ```bash
 agy plugin install https://github.com/sinch/sinch-plugins
 ```
 
-Antigravity discovers every plugin under `plugins/` that has a valid manifest. After this plugin is on `main`, the install includes `sinch-antigravity-plugin`.
-
-### From a release tarball
-
-Download `darwin.sinch-antigravity-plugin.tar.gz` (or `linux` / `win32`) from the repository Releases, extract it, then:
+Installing from the repository root installs every plugin under `plugins/` that Antigravity recognises. To review a local copy, point the installer at this folder:
 
 ```bash
-agy plugin install /path/to/extracted/sinch-antigravity-plugin
+agy plugin install /path/to/sinch-antigravity-plugin
 ```
 
-### Migrating from the Gemini CLI extension
+The plugin is named `sinch`.
 
-If you already have the Sinch Gemini extension installed:
+## Setup
 
-```bash
-agy plugin import gemini
-```
+Antigravity installs the plugin turned off, because the Sinch API server needs credentials. To turn it on:
 
-Validate before install:
+1. Start `agy` and open `/plugin`.
+2. Select **sinch** and turn it on.
+3. Enter the values it asks for. The first three are required:
 
-```bash
-agy plugin validate ./plugins/sinch-antigravity-plugin
-```
+| Prompt | Where to find it |
+|---|---|
+| `SINCH_PROJECT_ID` | The project selector in the [Sinch dashboard](https://dashboard.sinch.com/dashboard?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin) |
+| `SINCH_KEY_ID` | [Settings → Access keys](https://dashboard.sinch.com/settings/access-keys?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin) |
+| `SINCH_KEY_SECRET` | Shown once when an access key is created |
+| `SINCH_APP_ID` | Your app under [Conversation API → Apps](https://dashboard.sinch.com/convapi/apps?utm_source=agent_plugin&utm_medium=marketplace&utm_campaign=sinch_agent_plugin). Needed to send messages and manage webhooks and templates; leave empty if you have no Conversation app yet |
+| `SINCH_REGION` | The region of that app, in lowercase: `us`, `eu` or `br`. Leave empty for `us` |
 
-## MCP servers
+Antigravity passes these to `@sinch/mcp` as `PROJECT_ID`, `KEY_ID`, `KEY_SECRET`, `CONVERSATION_APP_ID`, and `CONVERSATION_REGION`. The `SINCH_` prefix keeps them apart from a Google Cloud `PROJECT_ID`.
 
-This plugin ships two MCP servers (same pairing as PD-318 on Claude / Cursor / Gemini):
+Skills that run scripts for other products read their own credentials from your environment:
 
-| Server | Key | Transport | Purpose |
-|--------|-----|-----------|---------|
-| **Sinch Build MCP** | `sinch` | stdio (`npx -y @sinch/mcp@0.0.1-alpha.6`) | Conversation API tools (send messages, webhooks, senders). Needs credentials. |
-| **Sinch Docs MCP** | `sinch-docs` | remote HTTP (`serverUrl`: `https://developers.sinch.com/mcp`) | Search/read Sinch developer docs. No credentials. |
+- **Voice and Verification:** `APPLICATION_KEY` and `APPLICATION_SECRET`, from the application's page in the dashboard.
+- **Mailgun:** `MAILGUN_API_KEY`, plus `MAILGUN_DOMAIN` and `MAILGUN_SENDER_ADDRESS` when sending email.
 
-Antigravity uses `serverUrl` for remote servers (not Gemini’s `httpUrl` or Cursor’s `url`).
+Never add secrets to the plugin files or commit them to source control.
 
-## Configuration
-
-Antigravity plugins do **not** prompt for credentials at install time (unlike Gemini CLI extension `settings`). The Docs MCP needs none. For the Build MCP, export environment variables in your shell before starting `agy`:
-
-```bash
-export PROJECT_ID="your-project-id"
-export KEY_ID="your-key-id"
-export KEY_SECRET="your-key-secret"
-export CONVERSATION_REGION="us"   # us | eu | br
-export CONVERSATION_APP_ID="your-app-id"
-```
-
-Optional product credentials (same names as the Gemini extension):
-
-- Voice: `VOICE_APPLICATION_KEY`, `VOICE_APPLICATION_SECRET`
-- Verification: `VERIFICATION_APPLICATION_KEY`, `VERIFICATION_APPLICATION_SECRET`
-- Mailgun: `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `MAILGUN_REGION`
-- Mailjet: `MJ_APIKEY_PUBLIC`, `MJ_APIKEY_PRIVATE`
-
-The bundled `mcp_config.json` passes `${PROJECT_ID}`, `${KEY_ID}`, `${KEY_SECRET}` and `${CONVERSATION_*}` through to `npx -y @sinch/mcp@0.0.1-alpha.6`. Those placeholders are preserved as-is at install time; set the real values in the process environment.
-
-Restart `agy` after changing env vars.
-
-## Verify installation
+## Verify the installation
 
 ```bash
 agy plugin list
 ```
 
-You should see `sinch-antigravity-plugin` with components `skills` and `mcpServers`, and `agy plugin validate` should report 53 skills (38 Sinch workflows plus 15 product skills).
-
-Inside an `agy` session, open `/mcp` to confirm both `sinch` (Build) and `sinch-docs` are connected.
+`sinch` should be listed as enabled, with skills and 2 MCP servers. Inside an `agy` session, open `/mcp` to confirm that `sinch` and `sinch-docs` are connected.
 
 ## Usage
 
-Start Antigravity CLI (`agy`) and use natural language or slash commands. Every Gemini CLI slash command was migrated to an Antigravity skill under `skills/<name>/SKILL.md`; Antigravity registers each skill as a slash command of the same name.
-
-### Slash commands (examples)
-
-| Category | Commands |
-|----------|----------|
-| **Help / Auth** | `/sinch-help`, `/sinch-config-auth` |
-| **Messages** | `/sinch-api-messages-send`, `send-media`, `send-card`, `send-carousel`, `send-choice`, `send-location`, `list` |
-| **Webhooks** | `/sinch-api-webhooks-create`, `list`, `update`, `delete`, `triggers` |
-| **Senders** | `/sinch-api-senders-list` |
-| **Batch** | `/sinch-api-batch-send`, `status` |
-| **Templates** | `/sinch-api-templates-list`, `create`, `delete` |
-| **Voice** | `/sinch-api-voice-callout`, `calls` |
-| **Verification** | `/sinch-api-verification-start`, `check` |
-| **Fax** | `/sinch-api-fax-send`, `list` |
-| **Numbers** | `/sinch-api-numbers-lookup`, `search` |
-| **10DLC** | `/sinch-api-10dlc-brands`, `campaigns` |
-| **SIP** | `/sinch-api-sip-trunks` |
-| **Provisioning** | `/sinch-api-provisioning-setup` |
-| **Contacts** | `/sinch-api-contacts-list` |
-| **Email** | `/sinch-email-mailgun-send`, `validate`, `inspect`, `optimize`; `/sinch-email-mailjet-send` |
-
-Product skills from `sinch-skills` (conversation-api, voice-api, numbers, mailgun, …) are installed under `skills/` alongside the migrated workflow skills.
-
-## Plugin structure
+Ask in ordinary language. For example:
 
 ```
-sinch-antigravity-plugin/
-├── plugin.json          # Antigravity manifest (name + description only)
-├── mcp_config.json      # Build MCP (stdio) + Docs MCP (serverUrl)
-├── README.md
-└── skills/
-    ├── sinch-api-messages-send/SKILL.md   # migrated Gemini commands (38)
-    └── conversation-api/                  # symlinks into vendor/sinch-skills (15)
+Show me how to send an SMS with the Sinch Conversation API in Node.js.
+List the phone numbers active on my Sinch project.
+Set up a webhook for inbound WhatsApp messages on my Conversation API app.
+Verify +15551234567 with an SMS one-time password.
 ```
 
-`plugin.json` cannot carry version, author, or license fields (`additionalProperties: false`). Metadata lives here and in the repository root README.
+Each skill is also available as a slash command of the same name, for example `/sinch-help`.
 
-## Known limitations
+## MCP servers
 
-- No interactive credential prompts; export env vars yourself.
-- Antigravity has no runtime command primitive. Gemini's `commands/sinch/**/*.toml` were converted to `skills/<name>/SKILL.md`; keeping them as TOML under `commands/` in a native plugin leaves them unregistered as slash commands.
-- Skill names are namespaced (`sinch-api-messages-send`) rather than Gemini's short names (`send`), which collided with each other during `agy plugin import gemini`.
-- Remote git install against the monorepo root installs every plugin under `plugins/`, not only this one.
-- `${extensionPath}` path substitution is not required here (MCP uses `npx` on `PATH`).
+| Server | Purpose | Credentials |
+|---|---|---|
+| **Sinch Docs** (`sinch-docs`) | Search and read the official Sinch developer documentation | None |
+| **Sinch Build** (`sinch`) | Call supported Sinch APIs through `@sinch/mcp` | `SINCH_PROJECT_ID`, `SINCH_KEY_ID`, `SINCH_KEY_SECRET`; `SINCH_APP_ID` and `SINCH_REGION` for messaging |
 
-## Plugin management
+## Manage the plugin
 
 ```bash
 agy plugin list
-agy plugin disable sinch-antigravity-plugin
-agy plugin enable sinch-antigravity-plugin
-agy plugin uninstall sinch-antigravity-plugin
+agy plugin disable sinch
+agy plugin enable sinch
+agy plugin uninstall sinch
 ```
 
-## API references
+To change the credentials, open `/plugin` in `agy` and edit the values for **sinch**.
 
-- [Sinch Developer Hub](https://developers.sinch.com/)
-- [Sinch Conversation API](https://developers.sinch.com/docs/conversation)
+## Help and troubleshooting
+
+- If the plugin stays off, open `/plugin` and fill in the three required values.
+- If sending a message fails because the app ID is not set, add `SINCH_APP_ID` in `/plugin`.
+- If documentation works but live tools do not, check the credentials in `/plugin` and restart `agy`.
+- A 401 or 403 usually means the key ID or secret is wrong, or belongs to a different project.
+
+## Links
+
+- [Sinch Developer Hub](https://developers.sinch.com/?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin)
 - [Sinch MCP Server](https://github.com/sinch/sinch-mcp-server)
-- [Antigravity CLI Plugins](https://antigravity.google/docs/cli/plugins)
-- [Migrating from Gemini CLI](https://antigravity.google/docs/cli/gcli-migration)
+- [Antigravity CLI plugins](https://antigravity.google/docs/cli/plugins)
 
-## License
+## Use of Sinch Services
 
-See the LICENSE file in the repository root.
+This integration is a developer tool that helps you work with Sinch APIs from within a supported environment. It is not a standalone service and does not itself provide communications services. Sinch APIs accessed through it require a Sinch account, and your use of those APIs is subject to the applicable terms governing your use of Sinch services.
+
+## Licence
+
+Apache-2.0. See [LICENSE](https://github.com/sinch/sinch-plugins/blob/main/LICENSE).
+
+Copyright Sinch AB, [https://sinch.com](https://sinch.com/?utm_source=agent-plugin&utm_medium=antigravity-marketplace&utm_campaign=sinch-agent-plugin)
