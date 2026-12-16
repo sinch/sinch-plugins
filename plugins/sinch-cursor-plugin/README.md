@@ -1,216 +1,163 @@
-# Sinch Cursor Plugin
+# Sinch Agent Plugin
 
-Cursor plugin for Sinch Conversation API enabling SMS, RCS, and multi-channel messaging directly from your IDE.
+Build communication experiences with Sinch from your agent. Explore official documentation, get implementation guidance, and — where live tools are available — work with Sinch services without leaving your development workflow.
 
-## Overview
+Use the plugin across messaging, voice, verification, numbers, fax, and email:
 
-This plugin integrates Sinch Conversation API with Cursor IDE, allowing you to:
+- Build messaging experiences with SMS, MMS, RCS, WhatsApp, templates, rich content, and channel fallback.
+- Create and manage webhooks, senders, and messaging applications.
+- Verify users, place voice calls, and send or receive faxes.
+- Search, rent, look up, port, and provision phone numbers.
+- Register US 10DLC brands and campaigns, and configure SIP trunking.
+- Send and validate email with Mailgun, and review email quality and deliverability.
+- Find product documentation, authentication guidance, SDK examples, and implementation patterns.
 
-- Send SMS and RCS messages
-- Manage webhooks for message delivery and inbound events
-- List active senders and phone numbers
-- Handle multi-channel messaging with automatic fallback
-- Support for text, media, location, choice, and template messages
+Some marketplace listings provide documentation and guidance only. Listings with live tools enabled can also perform supported API actions after credentials are configured.
+
+## Prerequisites
+
+- A supported agent client.
+- A [Sinch account](https://dashboard.sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) for live API actions. Documentation and implementation guidance do not require one.
 
 ## Installation
 
-Install from the Cursor plugin marketplace:
+Find **Sinch** in your agent's plugin marketplace and select **Install** or **Add**. The marketplace handles the plugin package and updates.
 
-```
-/add-plugin sinch-cursor-plugin
-```
+If you are reviewing a local package, point the client's plugin installer at the package root.
 
-## Configuration
+### Claude desktop app
 
-After installation, configure the required environment variables for the Sinch MCP server.
+The desktop app's plugin page only accepts an uploaded file, so `/plugin marketplace add` and `/plugin install` do not work there. They are for Claude Code.
 
-### Required Environment Variables
+1. Download `sinch-claude-plugin.zip` from [`plugins/` in github.com/sinch/sinch-plugins](https://github.com/sinch/sinch-plugins/tree/main/plugins).
+2. Upload it on the app's plugin page.
+3. Quit the app completely and reopen it, then return to your session. `/reload-plugins` alone does not load the plugin into an open session.
 
-You need to configure the following 5 environment variables:
+Node.js 20 or later is needed for the Sinch Build tools (`sinch`). Without it that server fails with a generic connection error, while the skills and Sinch Docs still work.
 
-- `PROJECT_ID` - Your Sinch project ID
-- `KEY_ID` - Your API key ID
-- `KEY_SECRET` - Your API key secret
-- `CONVERSATION_REGION` - Your Sinch region (`us`, `eu`, or `br`)
-- `CONVERSATION_APP_ID` - Your Conversation app ID
+Install either this plugin or the separate `sinch/skills` package, not both, or every Sinch skill is listed twice.
 
-### Getting Sinch Credentials
+## Setup
 
-1. **Create a Sinch Build account**: [Sign up instructions](https://community.sinch.com/t5/Build-Dashboard/How-to-sign-up-for-your-free-Sinch-account/ta-p/8058)
-2. **Enable Conversation API**: [Dashboard](https://dashboard.sinch.com/convapi/overview)
-3. **Generate an access key**: [Access key guide](https://community.sinch.com/t5/Conversation-API/How-to-get-your-access-key-for-Conversation-API/ta-p/8120)
+Documentation search works as soon as the plugin is installed. No credentials are required.
 
-### Saving Your Credentials
+For live Conversation API and Numbers tools, configure:
 
-The plugin's MCP server reads its credentials from `~/.sinch/mcp.env` (through Cursor's `envFile` option). This works however you launch Cursor, including from the Dock.
+| Variable | Where to find it |
+|---|---|
+| `PROJECT_ID` | The project selector in the [Sinch dashboard](https://dashboard.sinch.com/dashboard?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) |
+| `KEY_ID` | [Settings → Access keys](https://dashboard.sinch.com/settings/access-keys?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) |
+| `KEY_SECRET` | Shown once when an access key is created |
+| `CONVERSATION_APP_ID` | [Conversation API → Apps](https://dashboard.sinch.com/convapi/apps?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) |
+| `CONVERSATION_REGION` | Your app region: `us`, `eu`, or `br` (defaults to `us`) |
 
-**Option A: setup script.** Run `/sinch-mcp-setup` in Cursor and choose the script option. It asks for each value and writes the file for you.
+Only the first three are needed for all live tools. A messaging workflow may also need the app ID, region, and `DEFAULT_SMS_ORIGINATOR`.
 
-**Option B: by hand.** Create the file and restrict it to your user:
+Other services use their own credentials:
 
-```bash
-mkdir -p ~/.sinch && chmod 700 ~/.sinch
-cat > ~/.sinch/mcp.env <<'EOF'
-PROJECT_ID=your-project-id
-KEY_ID=your-key-id
-KEY_SECRET=your-key-secret
-CONVERSATION_REGION=us
-CONVERSATION_APP_ID=your-app-id
-EOF
-chmod 600 ~/.sinch/mcp.env
-```
+- **Voice and Verification:** `APPLICATION_KEY` and `APPLICATION_SECRET`, available from the application's page in the dashboard.
+- **Mailgun:** `MAILGUN_API_KEY`, plus `MAILGUN_DOMAIN` and `MAILGUN_SENDER_ADDRESS` when sending email.
 
-Then restart the `sinch` server in **Cursor Settings → MCP**, or reload the window.
+Set credentials in the environment or secret settings used by your agent client, then restart the client or its MCP server. Never add secrets to the plugin files or commit them to source control.
+
+Ask the agent to help configure Sinch if tools are missing or return 401/403 errors.
 
 ## Usage
 
-Once installed and configured, you can use the plugin in two ways:
-
-### Natural Language (Skills)
-
-The plugin includes AI skills that let you describe what you want in natural language:
+Ask in ordinary language. For example:
 
 ```
-"Send an SMS to +14155551234 saying 'Hello'"
-"Verify a phone number using Sinch Verification API"
-"List my available phone numbers"
-"Create a 10DLC campaign"
-"Send an email via Mailgun"
+Show me how to send an RCS message with SMS fallback.
+Send an SMS to +15551234567 saying the delivery is on its way.
+Create a webhook for message delivery and inbound message events.
+Verify +15551234567 with an SMS one-time password.
+Find available phone numbers in the United States.
+Make a text-to-speech call to +15551234567.
+Send an email with Mailgun from notifications@mycompany.com to ada@example.com.
+Validate the email address ada@example.com.
 ```
 
-The AI will automatically use the appropriate Sinch API commands and follow best practices.
+When commands are available in your listing, `/sinch-help` shows the installed workflows.
 
-### Direct Commands
+## Common workflows
 
-You can also use specific slash commands for precise control:
+| Area | Example workflows |
+|---|---|
+| Messaging | Send text, media, cards, carousels, choices, and locations; use templates and channel fallback |
+| Webhooks and templates | Create, list, update, and delete webhooks; manage message templates |
+| Voice and verification | Place calls, inspect calls, start verification, and check a verification code |
+| Numbers and provisioning | Search and look up numbers, list senders, and provision channels |
+| Compliance and connectivity | Manage 10DLC brands and campaigns, and configure SIP trunks |
+| Email | Send with Mailgun; validate, inspect, and run Mailgun Optimize |
+| Documentation | Search official Sinch docs and follow product-specific implementation guides |
 
-**Send a message:**
-```
-/send-message --to=+14155551234 --message="Hello from Cursor!"
-```
+## MCP servers
 
-**Send with channel fallback:**
-```
-/send-message --to=+14155551234 --message="Hello" --fallback=RCS,SMS
-```
+The plugin can expose two Sinch MCP servers:
 
-**List webhooks:**
-```
-/list-webhooks
-```
+| Server | Purpose | Credentials |
+|---|---|---|
+| **Sinch Docs** (`sinch-docs`) | Search and read official Sinch developer documentation | None |
+| **Sinch Build** (`sinch`) | Use supported Sinch APIs and operational tools | Required for the service being used |
 
-**Create a webhook:**
-```
-/create-webhook --url=https://example.com/webhook --triggers=MESSAGE_DELIVERY,MESSAGE_INBOUND
-```
+Feature availability depends on the marketplace listing. A documentation-only listing provides Sinch Docs and product guidance without live API actions.
 
-## Skills
+## Help and troubleshooting
 
-The plugin includes comprehensive skills for all major Sinch products:
-
-### Messaging & Communication
-- **conversation-api** - SMS, RCS, and multi-channel messaging
-- **sms** - SMS channel: sender IDs, encoding, and opt-out handling
-- **mms** - MMS channel: media types, size limits, and transcoding
-- **rcs** - RCS channel: rich cards, carousels, and suggested replies
-- **whatsapp** - WhatsApp channel: templates and the 24-hour service window
-- **voice-api** - Voice calling and conference management
-- **voice-api-v2** - Voice API v2 (public preview) calls, webhooks, and SVAML v2
-- **verification-api** - Phone number verification
-- **in-app-calling** - In-app voice and video calling
-- **fax** - Fax sending and receiving
-
-### Phone Numbers & Provisioning
-- **numbers** - Phone number provisioning and management
-- **number-order** - Number ordering with KYC compliance
-- **porting** - Port numbers from other carriers into Sinch
-- **imported-numbers-hosting-orders** - Import and text-enable non-Sinch numbers
-- **number-lookup** - Phone number information lookup
-- **10dlc** - 10DLC campaign registration and management
-- **elastic-sip-trunking** - SIP trunking configuration
-- **provisioning-api** - Number provisioning automation
-
-### Email Services
-- **mailgun** - Email delivery via Mailgun
-- **mailgun-inspect** - Email tracking and analytics
-- **mailgun-optimize** - Email deliverability optimization
-- **mailgun-validate** - Email address validation
-
-### Serverless & CLI
-- **functions** - Sinch Functions serverless platform (beta)
-- **functions-node** - Write Sinch Functions in Node.js/TypeScript
-- **functions-dotnet** - Write Sinch Functions in C#/.NET
-- **cli** - Sinch CLI commands
-
-### Authentication & SDKs
-- **authentication** - Sinch authentication and credentials
-- **sdks** - SDK installation and client initialization
-
-## Available Commands
-
-### Messages
-- `/send-message` - Send text, media, location, choice, or template messages
-
-### Senders
-- `/list-senders` - List active phone numbers and senders
-
-### Webhooks
-- `/list-webhooks` - List all configured webhooks
-- `/create-webhook` - Create a new webhook
-- `/update-webhook` - Update an existing webhook
-- `/delete-webhook` - Delete a webhook
-- `/list-webhook-triggers` - List available webhook triggers
-
-### Configuration
-- `/sinch-mcp-setup` - Get setup instructions
-- `/sinch-help` - Get general plugin help
-
-## MCP Server Integration
-
-This plugin uses the [@sinch/mcp](https://github.com/sinch/sinch-mcp-server) MCP server for Conversation API integration. The server provides:
-
-- Message sending (text, media, location, choice, template)
-- Batch messaging (up to 1000 recipients)
-- Template management
-- Contact management
-- Channel capability checking
-
-## Troubleshooting
-
-### MCP tool not available
-- Ensure all 5 environment variables are configured correctly
-- Verify variable names match exactly (case-sensitive)
-- Check that `~/.sinch/mcp.env` exists and contains all 5 variables
-- Restart the `sinch` server in Cursor Settings → MCP after changing the file
-- Check the MCP logs in Cursor's Output panel for errors
-
-### Authentication errors
-- Verify `KEY_ID` and `KEY_SECRET` are correct
-- Check that the access key has appropriate permissions in Sinch dashboard
-- Ensure the key is not expired or revoked
-
-### Channel not configured
-- Verify your Conversation app has the channel (SMS/RCS) enabled
-- Check channel configuration in [Sinch Dashboard](https://dashboard.sinch.com/convapi/apps)
-- For SMS: Ensure a sender number is configured
-
-### Region mismatch
-- Verify `CONVERSATION_REGION` matches your project provisioning
-- Common values: `us`, `eu`, `br`
-- Check in Project Settings in the dashboard
+- Ask the agent to configure Sinch or diagnose missing tools.
+- If documentation works but live tools do not, confirm the required credentials are visible to the agent client and restart its MCP server.
+- A 401 or 403 usually means credentials are missing, invalid, or not available to the process that started the live tools.
+- Confirm that the Conversation app and its region match.
 
 ## Links
 
-- [Sinch Conversation API Documentation](https://developers.sinch.com/docs/conversation/)
-- [Sinch MCP Server](https://github.com/sinch/sinch-mcp-server)
-- [Sinch Dashboard](https://dashboard.sinch.com/)
-- [Community Support](https://community.sinch.com/)
+- [Sinch Developer Documentation](https://developers.sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin)
+- [Sinch Dashboard](https://dashboard.sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin)
+- [Sinch Help Centre](https://sinch.com/help-center/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin)
 
-## License
+## Telemetry
+
+Where supported and enabled by the tool it runs in, this integration may collect limited telemetry to help Sinch understand usage and improve the experience. This telemetry does not include personal data, message content, or the content of your files.
+
+Telemetry follows the controls provided by the tool the integration is running in. Where the tool provides telemetry or data-sharing settings, you can manage the applicable preference through those settings.
+
+## Privacy
+
+Your use of Sinch services through this integration is subject to the [Sinch Privacy Notice](https://sinch.com/legal/privacy-notice/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) and, where applicable, the [Sinch Data Processing Agreement](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/data-processing-agreement/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin).
+
+Credentials you provide are stored by the tool this integration runs in, using that tool's own credential or settings storage. Sinch does not receive or store your credentials outside of authenticated API calls you initiate.
+
+## Use of Sinch Services
+
+This integration provides developers with a way to interact with Sinch APIs and services from supported developer tools and environments. Use of Sinch services requires a valid Sinch account and is subject to the applicable [Sinch Terms of Service](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin) and [Acceptable Use Policy](https://sinch.com/legal/policies-statements/sinch-voice-policies-statements/acceptable-use-policy/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin).
+
+This integration may be used in conjunction with third-party developer tools, IDEs, platforms, registries, or environments that are not operated or controlled by Sinch. Such third-party tools and platforms are subject to their own terms and policies.
+
+This integration is provided on an "as-is" basis. Sinch is not responsible for the operation, availability, performance, or security of any third-party tool or platform.
+
+## Important
+
+This integration is a developer tool that helps you work with Sinch APIs from within a supported environment. It is not a standalone service and does not itself provide communications services. Sinch APIs accessed through it require a Sinch account, and your use of those APIs is subject to the applicable terms governing your use of Sinch services.
+
+## Licence
 
 Apache-2.0
 
-Copyright 2026 Sinch
+Copyright Sinch AB, [https://sinch.com](https://sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin)
 
-Licensed under the Apache License, Version 2.0. See LICENSE file for details.
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at:
 
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.
+
+## Feedback, Issues and Support
+
+We welcome feedback, and we are here to help if you run into any issues.
+
+- For questions about Sinch APIs or your Sinch account, visit the [Sinch Help Centre](https://sinch.com/help-center/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin).
+- For issues with this integration, [contact Sinch Support](https://support.sinch.com/?utm_source=agent-plugin&utm_medium=marketplace&utm_campaign=sinch-agent-plugin).
+
+We will continue to enhance this integration with new features in future.
+
+From all of us at Sinch, happy coding!

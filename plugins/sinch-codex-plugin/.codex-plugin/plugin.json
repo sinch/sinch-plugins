@@ -1,13 +1,15 @@
 {
-  "name": "sinch-codex-plugin",
-  "version": "0.5.25",
+  "name": "sinch",
+  "version": "0.5.26",
   "description": "Sinch Build skills and developer documentation for Codex: Conversation API (SMS, RCS, WhatsApp), Voice, Verification, Numbers, 10DLC, Fax, and Email",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "author": {
     "name": "Sinch",
-    "email": "ecosystems@sinch.com",
-    "url": "https://github.com/sinch"
+    "email": "partnerships.ecosystems@sinch.com",
+    "url": "https://sinch.com/"
   },
-  "homepage": "https://sinch.com/",
+  "homepage": "https://developers.sinch.com/",
   "repository": "https://github.com/sinch/sinch-plugins",
   "license": "Apache-2.0",
   "keywords": [
@@ -15,23 +17,27 @@
     "messaging",
     "sms",
     "rcs",
+    "whatsapp",
     "voice",
     "verification",
     "email",
-    "docs",
     "mcp"
   ],
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Sinch Build",
     "shortDescription": "Search Sinch developer documentation and build with Sinch APIs.",
+    "longDescription": "Bundles the Sinch Build skills catalogue with the hosted Sinch Docs MCP server. Codex can retrieve authoritative Sinch developer documentation and follow product guides for Conversation API (SMS, RCS, WhatsApp), Voice, Verification, Numbers, Number Lookup, 10DLC, Elastic SIP Trunking, Fax, Mailgun, Provisioning, and Authentication. Read-only, and no Sinch credentials are required.",
     "developerName": "Sinch",
     "category": "Developer Tools",
     "capabilities": [
       "Read"
     ],
     "websiteURL": "https://developers.sinch.com/?utm_source=codex&utm_medium=sinch-codex-plugin",
-    "termsOfServiceURL": "https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=codex&utm_medium=sinch-codex-plugin"
+    "termsOfServiceURL": "https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/terms-of-service/?utm_source=codex&utm_medium=sinch-codex-plugin",
+    "defaultPrompt": [
+      "Use Sinch Build to show me how to send an RCS message with SMS fallback.",
+      "Use Sinch Build to explain what I need to register a 10DLC brand and campaign.",
+      "Use Sinch Build to look up how Verification API flashcall verification works."
+    ]
   }
 }

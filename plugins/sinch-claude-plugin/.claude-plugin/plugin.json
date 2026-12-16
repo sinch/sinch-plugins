@@ -1,36 +1,24 @@
 {
   "name": "sinch-claude-plugin",
+  "description": "Claude Code plugin for Sinch: Conversation API (SMS, MMS, RCS, WhatsApp), Voice, Verification, Numbers, 10DLC, SIP trunking, Fax, and Mailgun email",
+  "version": "0.5.26",
   "author": {
     "name": "Sinch",
-    "email": "ecosystems@sinch.com",
+    "email": "partnerships.ecosystems@sinch.com",
     "url": "https://github.com/sinch"
   },
-  "version": "0.5.25",
-  "description": "Claude Code plugin for Sinch Conversation API (SMS, RCS, etc.)",
   "homepage": "https://sinch.com/",
   "repository": "https://github.com/sinch/sinch-plugins",
   "license": "Apache-2.0",
   "keywords": [
-    "Sinch",
+    "sinch",
     "messaging",
-    "webhooks",
-    "api",
     "sms",
     "rcs",
-    "mcp",
-    "ai"
-  ],
-  "commands": [
-    "./commands/config/sinch-mcp-setup.md",
-    "./commands/api/messages/send.md",
-    "./commands/api/senders/list.md",
-    "./commands/sinch-help.md",
-    "./commands/api/webhooks/list.md",
-    "./commands/api/webhooks/create.md",
-    "./commands/api/webhooks/update.md",
-    "./commands/api/webhooks/delete.md",
-    "./commands/api/webhooks/triggers.md"
-  ],
-  "skills": "./skills",
-  "mcpServers": "./.mcp.json"
+    "whatsapp",
+    "voice",
+    "verification",
+    "email",
+    "mcp"
+  ]
 }

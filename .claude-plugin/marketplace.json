@@ -1,38 +1,38 @@
 {
-    "name": "sinch",
-    "owner": {
+  "name": "sinch",
+  "owner": {
+    "name": "Sinch",
+    "email": "ecosystems@sinch.com"
+  },
+  "metadata": {
+    "description": "Marketplace for Sinch plugins",
+    "version": "0.0.1",
+    "pluginRoot": "./plugins/"
+  },
+  "plugins": [
+    {
+      "name": "sinch-claude-plugin",
+      "source": "./plugins/sinch-claude-plugin",
+      "description": "Claude Code plugin for Sinch Conversation API (SMS, RCS, etc.)",
+      "version": "0.5.26",
+      "author": {
         "name": "Sinch",
-        "email": "ecosystems@sinch.com"
-    },
-    "metadata": {
-        "description": "Marketplace for Sinch plugins",
-        "version": "0.0.1",
-        "pluginRoot": "./plugins/"
-    },
-    "plugins": [
-        {
-            "name": "sinch-claude-plugin",
-            "source": "./plugins/sinch-claude-plugin",
-            "description": "Claude Code plugin for Sinch Conversation API (SMS, RCS, etc.)",
-            "version": "0.5.25",
-            "author": {
-                "name": "Sinch",
-                "email": "ecosystems@sinch.com",
-                "url": "https://github.com/sinch"
-            },
-            "homepage": "https://sinch.com/",
-            "license": "Apache-2.0",
-            "keywords": [
-                "Sinch",
-                "messaging",
-                "webhooks",
-                "api",
-                "sms",
-                "mcp",
-                "ai"
-            ],
-            "category": "communication",
-            "strict": true
-        }
-    ]
+        "email": "ecosystems@sinch.com",
+        "url": "https://github.com/sinch"
+      },
+      "homepage": "https://sinch.com/",
+      "license": "Apache-2.0",
+      "keywords": [
+        "Sinch",
+        "messaging",
+        "webhooks",
+        "api",
+        "sms",
+        "mcp",
+        "ai"
+      ],
+      "category": "communication",
+      "strict": true
+    }
+  ]
 }

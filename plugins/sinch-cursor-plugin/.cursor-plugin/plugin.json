@@ -1,38 +1,26 @@
 {
-  "name": "sinch-cursor-plugin",
-  "displayName": "Sinch Conversation API",
+  "name": "sinch",
+  "version": "0.5.26",
+  "description": "Sinch communications APIs for AI coding agents — SMS, MMS, RCS, WhatsApp, Voice, Verification, Numbers, and Mailgun email.",
+  "skills": "./skills",
+  "mcpServers": "./mcp.json",
   "author": {
     "name": "Sinch",
-    "email": "ecosystems@sinch.com",
-    "url": "https://github.com/sinch"
+    "email": "partnerships.ecosystems@sinch.com",
+    "url": "https://sinch.com/"
   },
-  "version": "0.5.25",
-  "description": "Cursor plugin for Sinch Conversation API (SMS, RCS, etc.)",
-  "homepage": "https://sinch.com/",
+  "homepage": "https://developers.sinch.com/",
   "repository": "https://github.com/sinch/sinch-plugins",
   "license": "Apache-2.0",
   "keywords": [
-    "Sinch",
+    "sinch",
     "messaging",
-    "webhooks",
-    "api",
     "sms",
     "rcs",
-    "mcp",
-    "ai",
-    "conversation-api"
-  ],
-  "commands": [
-    "./commands/config/sinch-mcp-setup.md",
-    "./commands/api/messages/send-message.md",
-    "./commands/api/senders/list-senders.md",
-    "./commands/sinch-help.md",
-    "./commands/api/webhooks/list-webhooks.md",
-    "./commands/api/webhooks/create-webhook.md",
-    "./commands/api/webhooks/update-webhook.md",
-    "./commands/api/webhooks/delete-webhook.md",
-    "./commands/api/webhooks/list-webhook-triggers.md"
-  ],
-  "skills": "./skills",
-  "mcpServers": "./mcp.json"
+    "whatsapp",
+    "voice",
+    "verification",
+    "email",
+    "mcp"
+  ]
 }

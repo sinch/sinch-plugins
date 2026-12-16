@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sinch": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@sinch/mcp"
+      ]
+    },
+    "sinch-docs": {
+      "url": "https://developers.sinch.com/mcp",
+      "type": "streamable-http"
+    }
+  }
+}

@@ -2,8 +2,14 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "sinch",
   "displayName": "Sinch",
-  "version": "0.5.25",
-  "description": "Antigravity CLI plugin for Sinch: Conversation API (SMS, RCS, WhatsApp), Voice, Verification, Fax, Numbers, 10DLC, Email (Mailgun, Mailjet), and more",
+  "version": "0.5.26",
+  "description": "Antigravity CLI plugin for Sinch: Conversation API (SMS, RCS, WhatsApp), Voice, Verification, Fax, Numbers, 10DLC, Email (Mailgun), and more",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Show me how to send an SMS with the Sinch Conversation API in Node.js",
+    "List the phone numbers active on my Sinch project",
+    "Set up a webhook for inbound WhatsApp messages on my Conversation API app"
+  ],
   "author": {
     "name": "Sinch",
     "email": "partnerships.ecosystems@sinch.com",
@@ -25,7 +31,6 @@
     "10dlc",
     "email",
     "mailgun",
-    "mailjet",
     "mcp"
   ]
 }
