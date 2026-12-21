@@ -46,7 +46,7 @@ Arguments: whatever the user typed after the command name, which may be nothing.
 
 4. Call the `send-email` tool from the `sinch` MCP server with `recipient` = --to, `subject` = --subject, `body` = --html or --text, and `sender` = --from and `domain` = --domain when given.
 
-5. If the `sinch` MCP server or the tool isn't available, or it reports missing or invalid credentials, a missing domain, or a missing sender: stop. Tell the user the Sinch MCP server isn't set up for email; it needs the Mailgun API key and sending domain in the environment it is launched with. Point them to the `sinch-setup` skill (`/sinch-setup`) and `/sinch:config:auth`. Do not call the Mailgun REST API directly and do not read or print credentials.
+5. If the `sinch` MCP server or the tool isn't available, or it reports missing or invalid credentials, a missing domain, or a missing sender: stop. Tell the user the Sinch MCP server isn't set up for email; it needs the Mailgun API key and sending domain in the environment it is launched with. Point them to the `sinch-setup` skill (`/sinch-setup`). Do not call the Mailgun REST API directly and do not read or print credentials.
 
 6. On success: "✅ Email sent" with the returned message ID. On a tool error, show the error message clearly.
 

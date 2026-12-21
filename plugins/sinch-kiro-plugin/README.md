@@ -55,7 +55,7 @@ Only the first three are needed for all live tools. A messaging workflow may als
 
 Other services use their own credentials:
 
-- **Voice and Verification:** `APPLICATION_KEY` and `APPLICATION_SECRET`, available from the application's page in the dashboard.
+- **Verification:** `APPLICATION_KEY` and `APPLICATION_SECRET`, available from the application's page in the dashboard.
 - **Mailgun:** `MAILGUN_API_KEY`, plus `MAILGUN_DOMAIN` and `MAILGUN_SENDER_ADDRESS` when sending email.
 
 Set credentials in the environment or secret settings used by your agent client, then restart the client or its MCP server. Never add secrets to the plugin files or commit them to source control.

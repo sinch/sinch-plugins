@@ -44,7 +44,8 @@ Arguments: whatever the user typed after the command name, which may be nothing.
    - At least one of `--target` or `--triggers` must be provided; otherwise report: "Please provide at least one
      field to update (--target or --triggers)"
    - If `--target` is provided, validate it's a valid HTTPS URL
-   - If `--triggers` is provided, parse and validate each trigger (see `/sinch:api:webhooks:triggers`)
+   - If `--triggers` is provided, parse and validate each trigger against the values the `update-webhook` tool
+     accepts
 
 2. Call the `get-webhook` tool from the `sinch` MCP server with `webhookId` to read the current configuration. If it is
    not found, report: "Webhook with ID '{webhook_id}' not found" and stop.

@@ -41,13 +41,13 @@ Arguments: $ARGUMENTS
 4. Call the `start-sms-verification` tool from the `sinch` MCP server with `phoneNumber` (E.164).
 
 5. If the `sinch` MCP server or the tool isn't available, or it reports missing or invalid credentials: stop. Tell the
-   user the Sinch MCP server isn't set up, and point them to `/sinch:config:auth`: SMS verification
-   needs APPLICATION_KEY and APPLICATION_SECRET from the Verification app in the dashboard. Do not call the Sinch REST API directly and do not read or print
-   credentials.
+   user the Sinch MCP server isn't set up, and point them to the `sinch-setup` skill (`/sinch-setup`): SMS
+   verification needs APPLICATION_KEY and APPLICATION_SECRET from the Verification app in the dashboard. Do not call
+   the Sinch REST API directly and do not read or print credentials.
 
 6. On success: "✅ Verification started" with the verification ID and phone number. Tell the user to ask the end user
-   for the code, then run `/sinch:api:verification:check --to=<number> --code=<code>`. If the tool returns an error,
-   show it clearly.
+   for the code, then share it here so you can check it with the `report-sms-verification` tool from the `sinch` MCP
+   server. If a tool returns an error, show it clearly.
 
 ## Examples
 

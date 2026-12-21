@@ -1,6 +1,6 @@
 ---
 name: sinch-setup
-description: "Configures credentials for the Sinch MCP servers bundled with this plugin, and diagnoses why Sinch MCP tools are missing, failing to authenticate, or returning 401/403 errors. Covers the canonical PROJECT_ID, KEY_ID, and KEY_SECRET environment variables, optional Conversation settings, legacy aliases, and how to verify the sinch and sinch-docs servers are connected. Use when Sinch MCP tools are unavailable or unauthenticated, when setting this plugin up for the first time, or when the user asks how to supply Sinch credentials."
+description: "Configures credentials for the Sinch MCP servers bundled with this plugin, and diagnoses why Sinch MCP tools are missing, failing to authenticate, or returning 401/403 errors. Covers the canonical PROJECT_ID, KEY_ID, and KEY_SECRET environment variables, optional Conversation settings, the Verification and Mailgun credentials, legacy aliases, and how to verify the sinch and sinch-docs servers are connected. Use when Sinch MCP tools are unavailable or unauthenticated, when setting this plugin up for the first time, or when the user asks how to supply Sinch credentials."
 license: Apache-2.0
 metadata:
   author: Sinch
@@ -48,6 +48,8 @@ Project credentials use the same names across Sinch products and the Build MCP:
 | `KEY_ID` | Your access key ID |
 | `KEY_SECRET` | Your access key secret |
 
+The messaging, template, webhook, voice, and number tools all use these three.
+
 Conversation messaging can also use:
 
 | Variable | Value |
@@ -55,6 +57,23 @@ Conversation messaging can also use:
 | `CONVERSATION_REGION` | Region of your app — `us`, `eu`, or `br` (defaults to `us`) |
 | `CONVERSATION_APP_ID` | The Conversation app ID to operate on |
 | `DEFAULT_SMS_ORIGINATOR` | Default sender for SMS workflows |
+
+SMS verification uses its own application credentials, not the project access key:
+
+| Variable | Value |
+|---|---|
+| `APPLICATION_KEY` | Application key of your Verification app |
+| `APPLICATION_SECRET` | Application secret of your Verification app |
+
+The Mailgun email tools use:
+
+| Variable | Value |
+|---|---|
+| `MAILGUN_API_KEY` | Your Mailgun API key |
+| `MAILGUN_DOMAIN` | The sending domain |
+| `MAILGUN_SENDER_ADDRESS` | Default sender address (optional) |
+
+Only ask for the credentials of the products the user wants to use.
 
 The old names `CONVERSATION_PROJECT_ID`, `CONVERSATION_KEY_ID`, and
 `CONVERSATION_KEY_SECRET` carry the same values, but `@sinch/mcp` reads only the canonical names.
@@ -65,9 +84,11 @@ Do not configure both sets; migrate to the canonical names.
 1. Create a Sinch account at [dashboard.sinch.com](https://dashboard.sinch.com/).
 2. Open [Conversation API](https://dashboard.sinch.com/convapi/overview), accept the terms, and click
    **Get access**.
-3. Create an access key at [Settings → Access keys](https://dashboard.sinch.com/settings/access-keys).
+3. Copy the project ID from the project selector in the dashboard, then create an access key at [Settings → Access keys](https://dashboard.sinch.com/settings/access-keys).
    The secret is shown **once** — capture it immediately.
 4. Find your app ID and region on the Conversation API **Apps** page.
+5. For SMS verification, copy the application key and secret from your Verification app in the dashboard.
+6. For email, get the API key and sending domain from [app.mailgun.com](https://app.mailgun.com).
 
 For the underlying auth model — OAuth2 token exchange, token lifetime, and region-specific hosts — read
 the [sinch-authentication](../sinch-authentication/SKILL.md) skill.
@@ -78,10 +99,11 @@ When a user asks to set this up, or when Sinch MCP tools fail to authenticate:
 
 1. **Check what is already set** before asking for anything. Report whether the canonical variables are
    present. If one is absent, check its legacy `CONVERSATION_*` alias and report that migration is needed.
-   Never print the value of `KEY_SECRET` or `CONVERSATION_KEY_SECRET`, and never echo a secret into a
+   Never print the value of `KEY_SECRET`, `CONVERSATION_KEY_SECRET`, `APPLICATION_SECRET`, or `MAILGUN_API_KEY`, and never echo a secret into a
    file the user has not asked you to write.
 
    ```bash
+   # Add APPLICATION_KEY APPLICATION_SECRET for verification, MAILGUN_API_KEY MAILGUN_DOMAIN for email.
    for v in PROJECT_ID KEY_ID KEY_SECRET CONVERSATION_REGION CONVERSATION_APP_ID; do
      if [ -n "${!v}" ]; then echo "$v: set"; else echo "$v: MISSING"; fi
    done

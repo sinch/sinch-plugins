@@ -1,7 +1,7 @@
 {
   "name": "sinch-claude-plugin",
   "description": "Claude Code plugin for Sinch: Conversation API (SMS, MMS, RCS, WhatsApp), Voice, Verification, Numbers, 10DLC, SIP trunking, Fax, and Mailgun email",
-  "version": "0.5.27",
+  "version": "0.5.28",
   "author": {
     "name": "Sinch",
     "email": "partnerships.ecosystems@sinch.com",
