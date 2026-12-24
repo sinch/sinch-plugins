@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sinch",
-  "version": "0.5.28",
+  "version": "0.5.29",
   "description": "Sinch communications APIs for AI coding agents — SMS, MMS, RCS, WhatsApp, Voice, Verification, Numbers, and Mailgun email.",
   "author": {
     "name": "Sinch",
