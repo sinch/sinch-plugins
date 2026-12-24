@@ -1,6 +1,6 @@
 {
   "name": "sinch",
-  "version": "0.5.28",
+  "version": "0.5.29-beta.3",
   "description": "Sinch communications APIs for AI coding agents — SMS, MMS, RCS, WhatsApp, Voice, Verification, Numbers, and Mailgun email.",
   "skills": "./skills",
   "mcpServers": "./mcp.json",
